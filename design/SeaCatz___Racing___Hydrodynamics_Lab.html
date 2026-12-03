@@ -1,0 +1,648 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SeaCatz — Racing &amp; Hydrodynamics Lab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c80064df8f20a6d7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00436B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#005B8F',
+        'on-primary-container': '#A4D1FF',
+        'secondary': '#006972',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#8FEEFC',
+        'on-secondary-container': '#00363C',
+        'tertiary': '#00506E',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F5FAFD',
+        'on-background': '#171C1F',
+        'surface': '#F5FAFD',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4F7',
+        'surface-container': '#EAEFF2',
+        'surface-container-high': '#E4E9EC',
+        'surface-container-highest': '#DEE3E6',
+        'on-surface': '#171C1F',
+        'on-surface-variant': '#41474F',
+        'outline': '#717880',
+        'outline-variant': '#C1C7D0',
+        'inverse-surface': '#2C3134',
+        'inverse-on-surface': '#ECF1F4',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Syne"', 'sans-serif'],
+        'headline': ['"Syne"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=Inter:wght@400;500;600&amp;family=Syne:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col antialiased">
+
+  <!-- Shared Desktop Shell Header -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="../seacatz-home/SeaCatzHome.html" class="flex items-center gap-3 shrink-0">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">waves</span>
+        </span>
+        <span class="flex flex-col">
+          <span class="font-headline text-title-lg text-on-surface leading-none" data-design-text-token="title-lg">SeaCatz</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">MARINE LABS</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-gutter-lg">
+        <a href="../seacatz-home/SeaCatzHome.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+        <a href="../fleet-seawear-store/FleetAndSeaWearStore.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-lg">Fleet &amp; SeaWear</a>
+        <a href="RacingAndHydroLab.html" aria-current="page" class="font-label text-label-lg text-primary border-b-2 border-primary py-1" data-design-text-token="label-lg">Racing &amp; Lab</a>
+        <a href="../design-creed/DesignAndCreed.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-lg">DeSign &amp; Creed</a>
+        <a href="../seacatz-home/SeaCatzHome.html#contact" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-lg">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="../fleet-seawear-store/FleetAndSeaWearStore.html#quiver" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change" data-design-text-token="label-lg">Quiver Tool</a>
+        <a href="../fleet-seawear-store/FleetAndSeaWearStore.html" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change" data-design-text-token="label-lg">Order Gear</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Racing & Hydrodynamics Lab Hero -->
+    <section class="max-w-7xl mx-auto px-page-margin py-section border-b border-outline-variant">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-3 max-w-2xl">
+          <span class="font-mono text-mono-sm text-secondary uppercase" data-design-text-token="mono-sm">SEACATZ RACING • 45M TOWING FLUME BENCHMARKS</span>
+          <h1 class="font-display text-display-md text-on-surface text-balance" data-design-text-token="display-md">Hydrodynamics Lab &amp; Regatta Telemetry</h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Computational Fluid Dynamics and calibrated 45-meter towing tank data proving 68% lower drag than extruded alloy across 15 to 35 knots.
+          </p>
+        </div>
+        <a href="#whitepaper" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-secondary text-on-secondary font-label text-label-lg hover:bg-tertiary transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+          <span data-design-text-token="label-lg">Download Towing Dataset</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Interactive Flume Velocity Drag Chart + Comparison Table -->
+    <section class="max-w-7xl mx-auto px-page-margin py-section border-b border-outline-variant">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Left: Interactive Velocity Bars -->
+        <div class="lg:col-span-6 bg-surface-container-lowest border border-outline-variant rounded p-6 flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Relative Foil Drag (Cd)</h2>
+              <p id="flume-cond" class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Flume Velocity: 20 kts • 20°C Saline</p>
+            </div>
+            <div role="tablist" aria-label="Flume velocity" class="inline-flex items-center gap-1.5 p-1 rounded-full bg-surface-container-low border border-outline-variant">
+              <button type="button" data-kt="15" class="kt-tab px-3 py-1 rounded-full text-on-surface-variant font-mono text-mono-sm cursor-pointer" data-design-text-token="mono-sm">15kt</button>
+              <button type="button" data-kt="20" class="kt-tab px-3 py-1 rounded-full bg-primary text-on-primary font-mono text-mono-sm cursor-pointer" data-design-text-token="mono-sm">20kt</button>
+              <button type="button" data-kt="28" class="kt-tab px-3 py-1 rounded-full text-on-surface-variant font-mono text-mono-sm cursor-pointer" data-design-text-token="mono-sm">28kt</button>
+              <button type="button" data-kt="35" class="kt-tab px-3 py-1 rounded-full text-on-surface-variant font-mono text-mono-sm cursor-pointer" data-design-text-token="mono-sm">35kt</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex justify-between font-mono text-mono-sm">
+                <span class="text-on-surface" data-design-text-token="mono-sm">SeaCatz T1100 Ultra-Slick</span>
+                <span id="cd-seacatz" class="text-secondary tabular-nums" data-design-text-token="mono-sm">0.0168 Cd (Optimal)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-surface-container-low overflow-hidden">
+                <div id="bar-seacatz" class="h-full bg-secondary rounded-full" style="width: 28%"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex justify-between font-mono text-mono-sm">
+                <span class="text-on-surface-variant" data-design-text-token="mono-sm">Gen-2 High-Modulus Carbon</span>
+                <span id="cd-gen2" class="text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0.0242 Cd (+44%)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-surface-container-low overflow-hidden">
+                <div id="bar-gen2" class="h-full bg-primary-container rounded-full" style="width: 42%"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex justify-between font-mono text-mono-sm">
+                <span class="text-on-surface-variant" data-design-text-token="mono-sm">First-Gen Carbon Foils</span>
+                <span id="cd-gen1" class="text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0.0385 Cd (+129%)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-surface-container-low overflow-hidden">
+                <div id="bar-gen1" class="h-full bg-outline rounded-full" style="width: 65%"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex justify-between font-mono text-mono-sm">
+                <span class="text-on-surface-variant" data-design-text-token="mono-sm">Extruded Aluminum Foils</span>
+                <span id="cd-alloy" class="text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0.0590 Cd (+251%)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-surface-container-low overflow-hidden">
+                <div id="bar-alloy" class="h-full bg-outline-variant rounded-full" style="width: 96%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Hydrodynamic Comparison Matrix Table -->
+        <div class="lg:col-span-6">
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full bg-surface-container-lowest border border-outline-variant rounded overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-5 py-3.5 font-label text-label-md text-on-surface-variant uppercase" data-design-text-token="label-md">Benchmark Metric</th>
+                  <th scope="col" class="px-5 py-3.5 font-label text-label-md text-primary uppercase" data-design-text-token="label-md">SeaCatz T1100</th>
+                  <th scope="col" class="px-5 py-3.5 font-label text-label-md text-on-surface-variant uppercase" data-design-text-token="label-md">Standard Alloy</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr>
+                  <td class="px-5 py-3.5 font-body text-body-md text-on-surface" data-design-text-token="body-md">Stall Speed (Lift Cutoff)</td>
+                  <td class="px-5 py-3.5 font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">6.2 kts</td>
+                  <td class="px-5 py-3.5 font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">11.8 kts</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-3.5 font-body text-body-md text-on-surface" data-design-text-token="body-md">Torsional Mast Rigidity</td>
+                  <td class="px-5 py-3.5 font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">1.2° / 100Nm</td>
+                  <td class="px-5 py-3.5 font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">4.8° / 100Nm</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-3.5 font-body text-body-md text-on-surface" data-design-text-token="body-md">Glide Persistence (Pump)</td>
+                  <td class="px-5 py-3.5 font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">48 sec loop</td>
+                  <td class="px-5 py-3.5 font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">14 sec avg</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-3.5 font-body text-body-md text-on-surface" data-design-text-token="body-md">Anti-Ventilation Finish</td>
+                  <td class="px-5 py-3.5 font-mono text-mono-md text-secondary" data-design-text-token="mono-md">Hydro-Silica Matte</td>
+                  <td class="px-5 py-3.5 font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">Raw Gelcoat</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-3.5 font-body text-body-md text-on-surface" data-design-text-token="body-md">Fuselage Dry Weight</td>
+                  <td class="px-5 py-3.5 font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">290g Titanium</td>
+                  <td class="px-5 py-3.5 font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">780g Aluminum</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testing Methodology & Whitepaper -->
+    <section id="whitepaper" class="max-w-7xl mx-auto px-page-margin py-section border-b border-outline-variant">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <article class="bg-surface-container-low border border-outline-variant rounded p-6 flex flex-col gap-2 h-full">
+          <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">01 // TOWING FLUME</span>
+          <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">45m Hydrodynamic Channel</h3>
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            Computer-synchronized towing gantry running steady sweeps from 0.5 to 22.0 m/s with micro-strain telemetry.
+          </p>
+        </article>
+        <article class="bg-surface-container-low border border-outline-variant rounded p-6 flex flex-col gap-2 h-full">
+          <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">02 // PARTICLE VELOCIMETRY</span>
+          <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Stereoscopic PIV Imaging</h3>
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            Laser sheet illumination maps vortex shed trajectories along foil tips to eliminate induced tip drag.
+          </p>
+        </article>
+        <article class="bg-surface-container-low border border-outline-variant rounded p-6 flex flex-col gap-2 h-full">
+          <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">03 // FIELD VALIDATION</span>
+          <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Open Pacific Gale Runs</h3>
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            Real-world channel trials in the Molokai Kaiwi Channel and Columbia River Gorge under 35-knot sustained chop.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Racing Sailboats & Regatta Division -->
+    <section id="sailboats" class="max-w-7xl mx-auto px-page-margin py-section border-b border-outline-variant">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center mb-gutter-xl">
+        <div class="lg:col-span-6 flex flex-col gap-4">
+          <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">SEACATZ RACING SAILBOATS • REGATTA DIVISION</span>
+          <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Racing Sailboats, Foiling Cats &amp; Regatta Craft</h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+            SeaCatz Racing brings our 45m towing flume aerodynamics directly to competitive sailboats—from foiling A-Class and F18 catamarans to one-design skiffs and offshore keelboats. Every rudder, daggerboard, and carbon spar is tuned for maximum VMG, crisp helm feel, and zero cavitation.
+          </p>
+          <div class="grid grid-cols-3 gap-4 pt-2 border-t border-outline-variant">
+            <div>
+              <span class="font-mono text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">32.4 kts</span>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Catamaran VMG peak</p>
+            </div>
+            <div>
+              <span class="font-mono text-title-lg text-secondary tabular-nums" data-design-text-token="title-lg">38° AWA</span>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Upwind pointing angle</p>
+            </div>
+            <div>
+              <span class="font-mono text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">4 Classes</span>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">One-design &amp; open</p>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-6 rounded overflow-hidden border border-outline-variant bg-surface-container-lowest">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAEXNIBKLYjdCxIPyb8gc32FK19cMpk9GqW5oyGD5Ns5uBbA-FeBIb_-79i1YmPgXyUWDhTz1GfB905FmnIk_Gfqm4wjJzOyENA0uqqHKepWxhpw0nkHCDW6FfZpM5Dv0mXVblsob5ZPuOARnbpDNVWe4ID6KFzEZ34MptNNfcLQFAc3I-HyGMiK_4_PUoqUEHzmePisrRcCZ9ZXRYD244MGdzaLp9uTQo9Gkjw_F47vZHkTk_Dw1Z5bXnh5bijM7uF" alt="High-performance SeaCatz racing catamaran sailboat skimming across turquoise ocean swells" class="w-full h-72 object-cover" data-stitch-original-src="fd1a7c37326423c8===../../images/racing_sailboat_foiling.jpg">
+        </div>
+      </div>
+
+      <!-- Sailboat Classes -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch mb-gutter-xl">
+        <article class="bg-surface-container-lowest border border-outline-variant rounded p-6 flex flex-col gap-3 h-full">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">MULTIHULL • F18 / A-CLASS</span>
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">sailing</span>
+          </div>
+          <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Foiling Catamarans</h3>
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            Autoclave T1100 carbon L-foils, T-rudder elevators, and low-drag crossbeams engineered for sustained double-trapeze flight in 10–28 knots.
+          </p>
+          <span class="font-mono text-mono-sm text-on-surface mt-auto pt-3 border-t border-outline-variant" data-design-text-token="mono-sm">Apparent Wind: 26–32 kts VMG</span>
+        </article>
+
+        <article class="bg-surface-container-lowest border border-outline-variant rounded p-6 flex flex-col gap-3 h-full">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">SKIFF &amp; DINGHY • 49ER / MOTH</span>
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">directions_boat</span>
+          </div>
+          <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">One-Design Dinghies</h3>
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            Class-legal high-aspect daggerboards, zero-play titanium rudder gudgeons, and responsive carbon tillers built for tight buoy-racing tacks.
+          </p>
+          <span class="font-mono text-mono-sm text-on-surface mt-auto pt-3 border-t border-outline-variant" data-design-text-token="mono-sm">Stall Margin: +22% Tack Recovery</span>
+        </article>
+
+        <article class="bg-surface-container-lowest border border-outline-variant rounded p-6 flex flex-col gap-3 h-full">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">KEELBOAT • J/70 / IRC</span>
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">explore</span>
+          </div>
+          <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Offshore &amp; Inshore Keelboats</h3>
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            CFD-faired bulb keels, balanced spade rudders for neutral weather helm, and SeaWear foul-weather racing shells for multi-day coastal passages.
+          </p>
+          <span class="font-mono text-mono-sm text-on-surface mt-auto pt-3 border-t border-outline-variant" data-design-text-token="mono-sm">Rating: IRC &amp; ORC Optimized</span>
+        </article>
+      </div>
+
+      <!-- Regatta Tactics, Sail Trim & 2025 Race Calendar -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+        <div class="lg:col-span-6 bg-surface-container-low border border-outline-variant rounded p-6 flex flex-col gap-4">
+          <span class="font-mono text-mono-sm text-secondary uppercase" data-design-text-token="mono-sm">SAIL TRIM &amp; REGATTA TACTICS</span>
+          <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Race Course Setup Checklist</h3>
+          <ul class="flex flex-col gap-3 divide-y divide-outline-variant">
+            <li class="pt-2 flex items-start justify-between gap-4">
+              <div>
+                <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Upwind VMG &amp; Outhaul Tension</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Flatten mainsail foot above 14 kts; ease vang slightly in chop to keep leech breathing.</p>
+              </div>
+              <span class="font-mono text-mono-sm text-secondary shrink-0" data-design-text-token="mono-sm">38–42° AWA</span>
+            </li>
+            <li class="pt-3 flex items-start justify-between gap-4">
+              <div>
+                <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Foil Ride-Height &amp; Rake Trim</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Set +1.5° bow-up rake at takeoff; neutralize to 0° once locked into steady downwind flight.</p>
+              </div>
+              <span class="font-mono text-mono-sm text-secondary shrink-0" data-design-text-token="mono-sm">0.0°–1.5°</span>
+            </li>
+            <li class="pt-3 flex items-start justify-between gap-4">
+              <div>
+                <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Mark Rounding &amp; Layline Calls</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Enter wide, exit tight at the windward mark; carry speed through the bear-away into gennaker hoist.</p>
+              </div>
+              <span class="font-mono text-mono-sm text-secondary shrink-0" data-design-text-token="mono-sm">VMG PRIORITY</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-6 bg-surface-container-lowest border border-outline-variant rounded p-6 flex flex-col gap-4">
+          <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">2025 REGATTA CALENDAR</span>
+          <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">SeaCatz Works Racing Schedule</h3>
+          <div class="divide-y divide-outline-variant flex flex-col">
+            <div class="py-3 flex items-center justify-between gap-4">
+              <div>
+                <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Gorge Catamaran &amp; Foil Regatta</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Hood River, OR • F18 &amp; Wing Foil Open</p>
+              </div>
+              <span class="font-mono text-mono-sm text-primary tabular-nums shrink-0" data-design-text-token="mono-sm">JUL 18–20</span>
+            </div>
+            <div class="py-3 flex items-center justify-between gap-4">
+              <div>
+                <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Molokai Channel Crossing</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Maui to Oahu • Parawing &amp; Downwind</p>
+              </div>
+              <span class="font-mono text-mono-sm text-primary tabular-nums shrink-0" data-design-text-token="mono-sm">AUG 09–11</span>
+            </div>
+            <div class="py-3 flex items-center justify-between gap-4">
+              <div>
+                <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">St. Francis Big Boat Series</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">San Francisco Bay • J/70 &amp; IRC Keelboats</p>
+              </div>
+              <span class="font-mono text-mono-sm text-primary tabular-nums shrink-0" data-design-text-token="mono-sm">SEP 12–15</span>
+            </div>
+            <div class="py-3 flex items-center justify-between gap-4">
+              <div>
+                <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Cape Town Bay Speed Sprint</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Bloubergstrand • A-Class &amp; Kite Foil GT</p>
+              </div>
+              <span class="font-mono text-mono-sm text-primary tabular-nums shrink-0" data-design-text-token="mono-sm">NOV 04–07</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Worldwide Sailboat Racing Circuits & Offshore Classics -->
+      <div class="mt-gutter-xl pt-gutter-xl border-t border-outline-variant flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="font-mono text-mono-sm text-secondary uppercase" data-design-text-token="mono-sm">WORLDWIDE SAILBOAT RACING</span>
+            <h3 class="font-headline text-headline-md text-on-surface mt-1" data-design-text-token="headline-md">Global Regatta Circuits &amp; Offshore Classics</h3>
+          </div>
+          <div role="tablist" aria-label="Worldwide racing regions" class="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-full bg-surface-container-low border border-outline-variant">
+            <button type="button" data-region="all" class="region-tab px-4 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md cursor-pointer" data-design-text-token="label-md">All Circuits</button>
+            <button type="button" data-region="americas" class="region-tab px-4 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md cursor-pointer" data-design-text-token="label-md">Americas &amp; Pacific</button>
+            <button type="button" data-region="europe" class="region-tab px-4 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md cursor-pointer" data-design-text-token="label-md">Europe &amp; Med</button>
+            <button type="button" data-region="southern" class="region-tab px-4 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md cursor-pointer" data-design-text-token="label-md">Southern Ocean</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-region="europe" class="race-circuit bg-surface-container-lowest border border-outline-variant rounded p-5 flex flex-col gap-2 h-full">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">GLOBAL • F50 CATAMARANS</span>
+              <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">50+ KTS</span>
+            </div>
+            <h4 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">SailGP World Championship</h4>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              12-nation stadium racing circuit aboard identical wingsailed F50 hydrofoiling catamarans across Sydney, San Francisco, Saint-Tropez, and Cadiz.
+            </p>
+          </article>
+
+          <article data-region="americas" class="race-circuit bg-surface-container-lowest border border-outline-variant rounded p-5 flex flex-col gap-2 h-full">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">PACIFIC • 2,225 NM</span>
+              <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">LA → HONOLULU</span>
+            </div>
+            <h4 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Transpac Yacht Race</h4>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Biennial 2,225-nautical-mile downwind sleigh ride from Point Fermin to Diamond Head through Pacific trade-wind swells.
+            </p>
+          </article>
+
+          <article data-region="europe" class="race-circuit bg-surface-container-lowest border border-outline-variant rounded p-5 flex flex-col gap-2 h-full">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">NORTH ATLANTIC • 695 NM</span>
+              <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">COWES → CHERBOURG</span>
+            </div>
+            <h4 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Rolex Fastnet Race</h4>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              400+ offshore monohulls and Ultim trimarans rounding Fastnet Rock off southern Ireland through tidal Celtic Sea currents.
+            </p>
+          </article>
+
+          <article data-region="southern" class="race-circuit bg-surface-container-lowest border border-outline-variant rounded p-5 flex flex-col gap-2 h-full">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">TASMAN SEA • 628 NM</span>
+              <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">BOXING DAY</span>
+            </div>
+            <h4 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Sydney Hobart Yacht Race</h4>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Iconic Bass Strait bluewater test from Sydney Harbour to Constitution Dock, pitting 100-foot maxis against 30-knot southerly fronts.
+            </p>
+          </article>
+
+          <article data-region="europe" class="race-circuit bg-surface-container-lowest border border-outline-variant rounded p-5 flex flex-col gap-2 h-full">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">SOLO CIRCUMNAVIGATION • 24,000 NM</span>
+              <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">IMOCA 60</span>
+            </div>
+            <h4 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Vendée Globe</h4>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Non-stop, unassisted solo round-the-world race aboard foiling IMOCA 60 monohulls via the Cape of Good Hope, Leeuwin, and Cape Horn.
+            </p>
+          </article>
+
+          <article data-region="americas" class="race-circuit bg-surface-container-lowest border border-outline-variant rounded p-5 flex flex-col gap-2 h-full">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">ATLANTIC • 635 NM</span>
+              <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">GULF STREAM</span>
+            </div>
+            <h4 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Newport Bermuda Race</h4>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Classic 635-mile offshore navigation challenge crossing the Gulf Stream warm-core eddies from Rhode Island to St. David’s Head.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Global Demo & Test Centers -->
+    <section id="centers" class="max-w-7xl mx-auto px-page-margin py-section">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-gutter-lg">
+        <div>
+          <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">GLOBAL OUTPOSTS</span>
+          <h2 class="font-headline text-headline-lg text-on-surface mt-1" data-design-text-token="headline-lg">Worldwide Demo &amp; Racing Centers</h2>
+        </div>
+        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">MOLOKAI 2 OAHU • GORGE DOWNWIND • DEFI DU VENT</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <article class="bg-surface-container-lowest border border-outline-variant rounded p-6 flex flex-col gap-3 h-full">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">HAWAII PACIFIC</span>
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">location_on</span>
+          </div>
+          <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Maui North Shore</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">2.5m – 4.5m Maliko Gulch swells • Parawing Gen-4 &amp; Apex 850/1050 demo fleet.</p>
+          <span class="font-mono text-mono-sm text-on-surface mt-auto pt-3 border-t border-outline-variant" data-design-text-token="mono-sm">Lead: Kai Callahan</span>
+        </article>
+
+        <article class="bg-surface-container-lowest border border-outline-variant rounded p-6 flex flex-col gap-3 h-full">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">OREGON / COLUMBIA</span>
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">location_on</span>
+          </div>
+          <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">The Gorge Hatchery</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">28–35 kt Viento river rollers • Complete 2025 SeaCatz Fleet &amp; SeaWear outpost.</p>
+          <span class="font-mono text-mono-sm text-on-surface mt-auto pt-3 border-t border-outline-variant" data-design-text-token="mono-sm">Lead: Erik Sörensen</span>
+        </article>
+
+        <article class="bg-surface-container-lowest border border-outline-variant rounded p-6 flex flex-col gap-3 h-full">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">CAPE TOWN, ZA</span>
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">location_on</span>
+          </div>
+          <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Bloubergstrand Big Bay</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Cape Doctor 35 kt ocean wind • Kite Foil GT Race &amp; T1100 mast tuning.</p>
+          <span class="font-mono text-mono-sm text-on-surface mt-auto pt-3 border-t border-outline-variant" data-design-text-token="mono-sm">Lead: Tariq Vance</span>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Desktop Shell Footer -->
+  <footer class="bg-surface-container-low border-t border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin py-section grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary" aria-hidden="true">waves</span>
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">SeaCatz</span>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+          High-performance hydrofoil engineering, regatta racing, DeSign, and all-condition SeaWear.
+        </p>
+        <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">OCEAN TEST LAB: SWELL ACTIVE (1.8M @ 13S)</span>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <h3 class="font-label text-label-md text-on-surface uppercase" data-design-text-token="label-md">Fleet &amp; Store</h3>
+        <a href="../fleet-seawear-store/FleetAndSeaWearStore.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Parawing Gen-4</a>
+        <a href="../fleet-seawear-store/FleetAndSeaWearStore.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Wing Foil Pro Complete</a>
+        <a href="../fleet-seawear-store/FleetAndSeaWearStore.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Kite Foil GT Race</a>
+        <a href="../fleet-seawear-store/FleetAndSeaWearStore.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">SeaWear &amp; Merchandise</a>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <h3 class="font-label text-label-md text-on-surface uppercase" data-design-text-token="label-md">Racing &amp; R&amp;D</h3>
+        <a href="RacingAndHydroLab.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Hydrodynamics Lab &amp; Flume</a>
+        <a href="../fleet-seawear-store/FleetAndSeaWearStore.html#quiver" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Quiver Calculator</a>
+        <a href="../design-creed/DesignAndCreed.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Sea Dragons Creed</a>
+        <a href="#centers" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Global Test Centers</a>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <h3 class="font-label text-label-md text-on-surface uppercase" data-design-text-token="label-md">Swell Dispatch</h3>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Live swell telemetry, gear drops, and flume memos.</p>
+        <form class="flex gap-2">
+          <input type="email" required placeholder="pilot@seacatz.com" aria-label="Email for Swell Dispatch" class="w-full px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant font-body text-body-sm text-on-surface">
+          <button type="submit" class="px-4 py-2 rounded-full bg-secondary text-on-secondary font-label text-label-md hover:bg-tertiary shrink-0 cursor-pointer" data-design-text-token="label-md">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-4 flex flex-wrap items-center justify-between gap-4">
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">© 2025 SeaCatz Marine Labs. All rights reserved.</span>
+        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">hello@seacatz.com • 1% For Kelp Restoration</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const flumeRuns = {
+      '15': { cond: 'Flume Velocity: 15 kts • 20°C Saline', sc: '0.0182 Cd (Optimal)', scW: '30%', g2: '0.0265 Cd (+46%)', g2W: '45%', g1: '0.0410 Cd (+125%)', g1W: '68%', al: '0.0620 Cd (+241%)', alW: '98%' },
+      '20': { cond: 'Flume Velocity: 20 kts • 20°C Saline', sc: '0.0168 Cd (Optimal)', scW: '28%', g2: '0.0242 Cd (+44%)', g2W: '42%', g1: '0.0385 Cd (+129%)', g1W: '65%', al: '0.0590 Cd (+251%)', alW: '96%' },
+      '28': { cond: 'Flume Velocity: 28 kts • 20°C Saline', sc: '0.0154 Cd (Optimal)', scW: '25%', g2: '0.0228 Cd (+48%)', g2W: '40%', g1: '0.0362 Cd (+135%)', g1W: '62%', al: '0.0565 Cd (+267%)', alW: '94%' },
+      '35': { cond: 'Flume Velocity: 35 kts • Gale Simulation', sc: '0.0148 Cd (Optimal)', scW: '24%', g2: '0.0221 Cd (+49%)', g2W: '39%', g1: '0.0358 Cd (+142%)', g1W: '61%', al: '0.0554 Cd (+274%)', alW: '92%' }
+    };
+    document.querySelectorAll('.kt-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.kt-tab').forEach(b => {
+          b.className = 'kt-tab px-3 py-1 rounded-full text-on-surface-variant font-mono text-mono-sm cursor-pointer';
+        });
+        btn.className = 'kt-tab px-3 py-1 rounded-full bg-primary text-on-primary font-mono text-mono-sm cursor-pointer';
+        const d = flumeRuns[btn.dataset.kt];
+        document.getElementById('flume-cond').textContent = d.cond;
+        document.getElementById('cd-seacatz').textContent = d.sc;
+        document.getElementById('bar-seacatz').style.width = d.scW;
+        document.getElementById('cd-gen2').textContent = d.g2;
+        document.getElementById('bar-gen2').style.width = d.g2W;
+        document.getElementById('cd-gen1').textContent = d.g1;
+        document.getElementById('bar-gen1').style.width = d.g1W;
+        document.getElementById('cd-alloy').textContent = d.al;
+        document.getElementById('bar-alloy').style.width = d.alW;
+      });
+    });
+
+    document.querySelectorAll('.region-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.region-tab').forEach(t => {
+          t.className = 'region-tab px-4 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md cursor-pointer';
+        });
+        tab.className = 'region-tab px-4 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md cursor-pointer';
+        const r = tab.dataset.region;
+        document.querySelectorAll('.race-circuit').forEach(card => {
+          if (r === 'all' || card.dataset.region === r) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+
+
+</body></html>

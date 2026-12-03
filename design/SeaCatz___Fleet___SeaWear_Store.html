@@ -1,0 +1,494 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SeaCatz — Fleet &amp; SeaWear Store</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c80064df8f20a6d7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00436B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#005B8F',
+        'on-primary-container': '#A4D1FF',
+        'secondary': '#006972',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#8FEEFC',
+        'on-secondary-container': '#00363C',
+        'tertiary': '#00506E',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F5FAFD',
+        'on-background': '#171C1F',
+        'surface': '#F5FAFD',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4F7',
+        'surface-container': '#EAEFF2',
+        'surface-container-high': '#E4E9EC',
+        'surface-container-highest': '#DEE3E6',
+        'on-surface': '#171C1F',
+        'on-surface-variant': '#41474F',
+        'outline': '#717880',
+        'outline-variant': '#C1C7D0',
+        'inverse-surface': '#2C3134',
+        'inverse-on-surface': '#ECF1F4',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Syne"', 'sans-serif'],
+        'headline': ['"Syne"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=Inter:wght@400;500;600&amp;family=Syne:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col antialiased">
+
+  <!-- Shared Desktop Shell Header -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="../seacatz-home/SeaCatzHome.html" class="flex items-center gap-3 shrink-0">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">waves</span>
+        </span>
+        <span class="flex flex-col">
+          <span class="font-headline text-title-lg text-on-surface leading-none" data-design-text-token="title-lg">SeaCatz</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">MARINE LABS</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-gutter-lg">
+        <a href="../seacatz-home/SeaCatzHome.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+        <a href="FleetAndSeaWearStore.html" aria-current="page" class="font-label text-label-lg text-primary border-b-2 border-primary py-1" data-design-text-token="label-lg">Fleet &amp; SeaWear</a>
+        <a href="../racing-hydro-lab/RacingAndHydroLab.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-lg">Racing &amp; Lab</a>
+        <a href="../design-creed/DesignAndCreed.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-lg">DeSign &amp; Creed</a>
+        <a href="../seacatz-home/SeaCatzHome.html#contact" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-lg">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="#quiver" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change" data-design-text-token="label-lg">Quiver Tool</a>
+        <a href="FleetAndSeaWearStore.html" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change" data-design-text-token="label-lg">Order Gear</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Page Header + Category Filter Tabs -->
+    <section class="max-w-7xl mx-auto px-page-margin pt-section pb-gutter-xl border-b border-outline-variant">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-3 max-w-2xl">
+          <span class="font-mono text-mono-sm text-secondary uppercase" data-design-text-token="mono-sm">2025 HYDROFOIL FLEET • SEACATZ STORE &amp; SEAWEAR</span>
+          <h1 class="font-display text-display-md text-on-surface text-balance" data-design-text-token="display-md">Hardware &amp; SeaWear Built For Open Water</h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Autoclave-cured Toray T1100 hydrofoils, Grade 5 titanium fuselages, and SeaWear technical apparel designed to move with you in all conditions.
+          </p>
+        </div>
+        <div class="flex items-center gap-3 bg-surface-container-low border border-outline-variant rounded px-4 py-3 shrink-0">
+          <span class="material-symbols-outlined text-primary" aria-hidden="true">shopping_bag</span>
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Build Bag:</span>
+          <span id="bag-count" class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">0 items</span>
+        </div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="mt-gutter-xl" data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+        <div role="tablist" aria-label="Catalog categories" class="inline-flex flex-wrap items-center gap-2 p-1.5 rounded-full bg-surface-container-low border border-outline-variant">
+          <button type="button" role="tab" aria-selected="true" data-filter="all" class="filter-tab px-5 py-2 rounded-full bg-primary text-on-primary font-label text-label-lg cursor-pointer" data-design-text-token="label-lg">All Gear (6)</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="foil" class="filter-tab px-5 py-2 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-lg cursor-pointer" data-design-text-token="label-lg">Hydrofoil Fleet</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="hardware" class="filter-tab px-5 py-2 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-lg cursor-pointer" data-design-text-token="label-lg">Masts &amp; Titanium</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="seawear" class="filter-tab px-5 py-2 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-lg cursor-pointer" data-design-text-token="label-lg">SeaWear &amp; Merch</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Grid -->
+    <section class="max-w-7xl mx-auto px-page-margin py-section border-b border-outline-variant">
+      <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+        <!-- Item 1: Parawing Gen-4 -->
+        <article data-category="foil" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalog-item bg-surface-container-lowest border border-outline-variant rounded p-6 flex flex-col justify-between gap-5 h-full">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">DOWNWIND • 1.4L PACK</span>
+              <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">$1,299</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Parawing Gen-4</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Boomless downwind propulsion with Teijin 28g Ripstop canopy, Dyneema SK99 bridles, and 100% zero-drag spill.
+            </p>
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-outline-variant font-mono text-mono-sm text-on-surface-variant">
+              <span data-design-text-token="mono-sm">Wind: 10–35 kts</span>
+              <span data-design-text-token="mono-sm">Stow: Belt Pack</span>
+            </div>
+          </div>
+          <footer class="pt-4 border-t border-outline-variant flex items-center justify-between gap-3">
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">IN STOCK</span>
+            <button type="button" class="add-bag-btn px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-container cursor-pointer" data-design-text-token="label-md">Add to Build</button>
+          </footer>
+        </article>
+
+        <!-- Item 2: Wing Foil Pro Complete -->
+        <article data-category="foil" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalog-item bg-surface-container-lowest border border-outline-variant rounded p-6 flex flex-col justify-between gap-5 h-full">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">ALL-WATER • 3.5–6.0M</span>
+              <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">$2,450</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Wing Foil Pro Complete</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              85cm/92cm HM M40J mast, monocoque carbon handles, and 650–1150cm² high-aspect front wing for effortless pump cadence.
+            </p>
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-outline-variant font-mono text-mono-sm text-on-surface-variant">
+              <span data-design-text-token="mono-sm">Wing: 650–1150cm²</span>
+              <span data-design-text-token="mono-sm">Mast: 85/92cm</span>
+            </div>
+          </div>
+          <footer class="pt-4 border-t border-outline-variant flex items-center justify-between gap-3">
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">IN STOCK</span>
+            <button type="button" class="add-bag-btn px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-container cursor-pointer" data-design-text-token="label-md">Add to Build</button>
+          </footer>
+        </article>
+
+        <!-- Item 3: Kite Foil GT Race -->
+        <article data-category="foil" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalog-item bg-surface-container-lowest border border-outline-variant rounded p-6 flex flex-col justify-between gap-5 h-full">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">RACE • 38.4 KTS TOP</span>
+              <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">$2,890</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Kite Foil GT Race</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              102cm thin-taper race mast and titanium micro-sleeve fuselage (0.014 Cd) with +45% cavitation margin at 35+ knots.
+            </p>
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-outline-variant font-mono text-mono-sm text-on-surface-variant">
+              <span data-design-text-token="mono-sm">Drag: 0.014 Cd</span>
+              <span data-design-text-token="mono-sm">Mast: 102cm</span>
+            </div>
+          </div>
+          <footer class="pt-4 border-t border-outline-variant flex items-center justify-between gap-3">
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">PRE-ORDER</span>
+            <button type="button" class="add-bag-btn px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-container cursor-pointer" data-design-text-token="label-md">Add to Build</button>
+          </footer>
+        </article>
+
+        <!-- Item 4: Toray T1100 HM Carbon Mast & Ti Fuselage -->
+        <article data-category="hardware" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalog-item bg-surface-container-lowest border border-outline-variant rounded p-6 flex flex-col justify-between gap-5 h-full">
+          <div class="flex flex-col gap-3">
+            <div class="rounded overflow-hidden border border-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAV_KiHQr0JsvZJxf2sqz2veB9izsy-2Lt96pwH3xr37C5fwuqbLBHIcSxI3xvYyyK6uLYLk5evvM89HTJWAkEIWRKdZzdcyjsO8MArUU6hFilWWvEr5DUyWfqFw5fbHiIZsqjcLzo742qnsvjj6tZB_iTBthAVfB7iyMz3amGCHxDdFJT9V1muM0W_BjEOUFY72s7H_jU9P3SBvSdSel1sgtqtgIfJ1fIGPB7PRcHo6liy4P20ndy3WwA" alt="Toray T1100 carbon hydrofoil wing and Grade 5 titanium fuselage" class="w-full h-40 object-cover" data-stitch-original-src="1586b4c4f7930ac0===../../images/carbon_foil_wing.jpg">
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">7-BAR AUTOCLAVE</span>
+              <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">$1,150</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Toray T1100 Carbon Mast</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Zero-flex monocoque carbon mast (1.2°/100Nm) with silica hydro-matte finish in 80, 85, 92, and 102cm heights.
+            </p>
+          </div>
+          <footer class="pt-4 border-t border-outline-variant flex items-center justify-between gap-3">
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">IN STOCK</span>
+            <button type="button" class="add-bag-btn px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-container cursor-pointer" data-design-text-token="label-md">Add to Build</button>
+          </footer>
+        </article>
+
+        <!-- Item 5: Grade 5 Titanium Fuselage -->
+        <article data-category="hardware" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalog-item bg-surface-container-lowest border border-outline-variant rounded p-6 flex flex-col justify-between gap-5 h-full">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">290G • ZERO CORROSION</span>
+              <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">$680</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Grade 5 Titanium Fuselage</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              CNC-milled aerospace titanium eliminates galvanic corrosion. Available in 68cm, 74cm, and 80cm with Torx T30 titanium fasteners.
+            </p>
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-outline-variant font-mono text-mono-sm text-on-surface-variant">
+              <span data-design-text-token="mono-sm">Weight: 290g</span>
+              <span data-design-text-token="mono-sm">Salt: 100% Immune</span>
+            </div>
+          </div>
+          <footer class="pt-4 border-t border-outline-variant flex items-center justify-between gap-3">
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">IN STOCK</span>
+            <button type="button" class="add-bag-btn px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-container cursor-pointer" data-design-text-token="label-md">Add to Build</button>
+          </footer>
+        </article>
+
+        <!-- Item 6: SeaWear All-Condition Kit -->
+        <article data-category="seawear" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalog-item bg-surface-container-lowest border border-outline-variant rounded p-6 flex flex-col justify-between gap-5 h-full">
+          <div class="flex flex-col gap-3">
+            <div class="rounded overflow-hidden border border-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBw-njY-syqykUvFN3I_E0K0tNyv_jlnRrCw0Rb755Xh4MnS2oAvRpHwrcXNdi6ebRDbuPCFD_lpw8SJ2knNeIVNWk3iPJexwWm4AujRj0XxDHTkxJb7s7rV4571PRYXIURxO_PvZ78QcYYQgwVWle1iZdIWMqVqcWBNTIk7vtt2z6SGgfbsJFwZHLnZ_xY8SH0V6ka-I9xu-wZdjurhpcU_ztiJnFuTLW0hUQkmXMaeFMbRfURCnan0Q" alt="SeaCatz SeaWear ochre wind shell and ivory UV rashguard" class="w-full h-40 object-cover" data-stitch-original-src="38ef347a4197a0c3===../../images/seawear_apparel.jpg">
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">SEACATZ SEAWEAR</span>
+              <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">$240</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">SeaWear Storm &amp; Sun Kit</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              DeSigned to move with you and built to last in all conditions. Recycled ocean-nylon wind shell + UPF 50+ rashguard.
+            </p>
+          </div>
+          <footer class="pt-4 border-t border-outline-variant flex items-center justify-between gap-3">
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">S / M / L / XL</span>
+            <button type="button" class="add-bag-btn px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-container cursor-pointer" data-design-text-token="label-md">Add to Build</button>
+          </footer>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Interactive Quiver Customizer -->
+    <section id="quiver" class="max-w-7xl mx-auto px-page-margin py-section">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div>
+            <span class="font-mono text-mono-sm text-secondary uppercase" data-design-text-token="mono-sm">HYDRODYNAMIC TUNING LAB</span>
+            <h2 class="font-headline text-headline-lg text-on-surface mt-1" data-design-text-token="headline-lg">Quiver Customizer &amp; Wing Calculator</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-2" data-design-text-token="body-md">
+              Compute your exact front wing surface area (cm²) and mast length (cm) from your discipline, dry weight, and local swell velocity.
+            </p>
+          </div>
+
+          <div class="bg-surface-container-lowest border border-outline-variant rounded p-6 flex flex-col gap-6">
+            <div>
+              <span class="font-label text-label-md text-on-surface block mb-3" data-design-text-token="label-md">1. Riding Discipline</span>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-disc="parawing" class="disc-btn px-4 py-2 rounded-full bg-secondary text-on-secondary font-label text-label-md cursor-pointer" data-design-text-token="label-md">Parawing</button>
+                <button type="button" data-disc="wing" class="disc-btn px-4 py-2 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md cursor-pointer" data-design-text-token="label-md">Wing Foil</button>
+                <button type="button" data-disc="kite" class="disc-btn px-4 py-2 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md cursor-pointer" data-design-text-token="label-md">Kite Foil</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label for="weight-range" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">2. Rider Dry Body Weight</label>
+                <span id="weight-val" class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">78 kg (172 lbs)</span>
+              </div>
+              <input id="weight-range" type="range" min="50" max="115" value="78" class="w-full accent-primary cursor-pointer">
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label for="wind-range" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">3. Prevailing Wind &amp; Swell Velocity</label>
+                <span id="wind-val" class="font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">18 kts</span>
+              </div>
+              <input id="wind-range" type="range" min="8" max="40" value="18" class="w-full accent-secondary cursor-pointer">
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <article class="bg-surface-container-low border border-outline-variant rounded p-6 flex flex-col gap-5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-secondary uppercase" data-design-text-token="mono-sm">RECOMMENDED SETUP</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">T1100 + Ti G5</span>
+            </div>
+            <div>
+              <p id="rec-area" class="font-display text-display-md text-primary tabular-nums" data-design-text-token="display-md">900 cm²</p>
+              <p id="rec-title" class="font-headline text-title-lg text-on-surface mt-1" data-design-text-token="title-lg">Parawing WaveFlight 900 • 80cm HM Carbon</p>
+            </div>
+            <div class="grid grid-cols-2 gap-4 py-4 border-y border-outline-variant">
+              <div>
+                <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Projected Glide</span>
+                <p id="rec-glide" class="font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">15.2 : 1</p>
+              </div>
+              <div>
+                <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Mast Length</span>
+                <p id="rec-mast" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">80 cm</p>
+              </div>
+            </div>
+            <p id="rec-notes" class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Ultra-fast depower setup. Effortless paddling onto rolling open-ocean humps with pocket-pack waist stowage.
+            </p>
+            <button type="button" id="quiver-order-btn" class="w-full py-3 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change cursor-pointer" data-design-text-token="label-lg">
+              Pre-Order This Build ($1,299 USD)
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Desktop Shell Footer -->
+  <footer class="bg-surface-container-low border-t border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin py-section grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary" aria-hidden="true">waves</span>
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">SeaCatz</span>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+          High-performance hydrofoil engineering, regatta racing, DeSign, and all-condition SeaWear.
+        </p>
+        <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">OCEAN TEST LAB: SWELL ACTIVE (1.8M @ 13S)</span>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <h3 class="font-label text-label-md text-on-surface uppercase" data-design-text-token="label-md">Fleet &amp; Store</h3>
+        <a href="FleetAndSeaWearStore.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Parawing Gen-4</a>
+        <a href="FleetAndSeaWearStore.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Wing Foil Pro Complete</a>
+        <a href="FleetAndSeaWearStore.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Kite Foil GT Race</a>
+        <a href="FleetAndSeaWearStore.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">SeaWear &amp; Merchandise</a>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <h3 class="font-label text-label-md text-on-surface uppercase" data-design-text-token="label-md">Racing &amp; R&amp;D</h3>
+        <a href="../racing-hydro-lab/RacingAndHydroLab.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Hydrodynamics Lab &amp; Flume</a>
+        <a href="#quiver" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Quiver Calculator</a>
+        <a href="../design-creed/DesignAndCreed.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Sea Dragons Creed</a>
+        <a href="../racing-hydro-lab/RacingAndHydroLab.html#centers" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Global Test Centers</a>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <h3 class="font-label text-label-md text-on-surface uppercase" data-design-text-token="label-md">Swell Dispatch</h3>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Live swell telemetry, gear drops, and flume memos.</p>
+        <form class="flex gap-2">
+          <input type="email" required placeholder="pilot@seacatz.com" aria-label="Email for Swell Dispatch" class="w-full px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant font-body text-body-sm text-on-surface">
+          <button type="submit" class="px-4 py-2 rounded-full bg-secondary text-on-secondary font-label text-label-md hover:bg-tertiary shrink-0 cursor-pointer" data-design-text-token="label-md">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-4 flex flex-wrap items-center justify-between gap-4">
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">© 2025 SeaCatz Marine Labs. All rights reserved.</span>
+        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">hello@seacatz.com • 1% For Kelp Restoration</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Category Filter
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach(t => {
+          t.setAttribute('aria-selected', 'false');
+          t.className = 'filter-tab px-5 py-2 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-lg cursor-pointer';
+        });
+        tab.setAttribute('aria-selected', 'true');
+        tab.className = 'filter-tab px-5 py-2 rounded-full bg-primary text-on-primary font-label text-label-lg cursor-pointer';
+        const f = tab.dataset.filter;
+        document.querySelectorAll('.catalog-item').forEach(card => {
+          if (f === 'all' || card.dataset.category === f) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Build Bag Counter
+    let bagCount = 0;
+    document.querySelectorAll('.add-bag-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        bagCount += 1;
+        document.getElementById('bag-count').textContent = bagCount + (bagCount === 1 ? ' item' : ' items');
+        btn.textContent = 'Added';
+      });
+    });
+
+    // Quiver Calculator
+    let disc = 'parawing';
+    const weightEl = document.getElementById('weight-range');
+    const windEl = document.getElementById('wind-range');
+    function updateQuiver() {
+      const w = parseInt(weightEl.value, 10);
+      const v = parseInt(windEl.value, 10);
+      document.getElementById('weight-val').textContent = w + ' kg (' + Math.round(w * 2.2046) + ' lbs)';
+      document.getElementById('wind-val').textContent = v + ' kts';
+      const base = disc === 'parawing' ? 980 : disc === 'wing' ? 860 : 640;
+      const area = Math.max(580, Math.min(1250, Math.round((base + (w - 75) * 6 - (v - 18) * 14) / 10) * 10));
+      const mast = disc === 'kite' ? (v > 25 ? 102 : 92) : (v > 24 ? 85 : 80);
+      const price = disc === 'parawing' ? '$1,299 USD' : disc === 'wing' ? '$2,450 USD' : '$2,890 USD';
+      const label = disc === 'parawing' ? 'Parawing WaveFlight' : disc === 'wing' ? 'Wing Foil Apex' : 'Kite Foil SpeedGT';
+      document.getElementById('rec-area').textContent = area + ' cm²';
+      document.getElementById('rec-title').textContent = label + ' ' + area + ' • ' + mast + 'cm HM Carbon';
+      document.getElementById('rec-mast').textContent = mast + ' cm';
+      document.getElementById('rec-glide').textContent = (disc === 'kite' ? '15.8 : 1' : disc === 'parawing' ? '15.2 : 1' : '14.4 : 1');
+      document.getElementById('quiver-order-btn').textContent = 'Pre-Order This Build (' + price + ')';
+    }
+    document.querySelectorAll('.disc-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        disc = btn.dataset.disc;
+        document.querySelectorAll('.disc-btn').forEach(b => {
+          b.className = 'disc-btn px-4 py-2 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md cursor-pointer';
+        });
+        btn.className = 'disc-btn px-4 py-2 rounded-full bg-secondary text-on-secondary font-label text-label-md cursor-pointer';
+        updateQuiver();
+      });
+    });
+    weightEl.addEventListener('input', updateQuiver);
+    windEl.addEventListener('input', updateQuiver);
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "SeaCatz Marine Labs",
+  "description": "High-performance Toray T1100 hydrofoils, racing sailboats, industrial DeSign, and all-condition SeaWear.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
